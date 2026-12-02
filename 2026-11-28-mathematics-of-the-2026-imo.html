@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A concise, source-checked tour through all six problems of the 2026 International Mathematical Olympiad, with official contest data, MOHS ratings, AoPS-based solutions, and generalizations.">
+    <link rel="canonical" href="https://mrtheory-kasieobi.github.io/2026-11-28-mathematics-of-the-2026-imo.html">
+    <meta property="og:title" content="The Mathematics of the 2026 IMO">
+    <meta property="og:description" content="A concise, source-checked tour through all six problems of the 2026 International Mathematical Olympiad, with official contest data, MOHS ratings, AoPS-based solutions, and generalizations.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mrtheory-kasieobi.github.io/2026-11-28-mathematics-of-the-2026-imo.html">
+    <title>The Mathematics of the 2026 IMO | Kasieobi Udumaga</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        options: {
+          ignoreHtmlClass: 'tex2jax_ignore'
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="blog-page"><div class="site-topbar">
+<header>
+        <div class="header-controls">
+            <label class="search-bar" for="site-search">
+                <span class="search-bar__icon">⌕</span>
+                <input id="site-search" type="search" placeholder="Search site" autocomplete="off">
+            </label>
+        </div>
+        <div class="header-content">
+            <h1 class="site-title">Blog</h1>
+            <p class="site-subtitle" data-content="blog.subtitle">Learning journal and mathematical musings</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About me</a></li>
+            <li><a href="notes.html">Notes</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="expository.html">Expository Writing</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="Track.html">Track and field</a></li>
+            <li><a href="blog.html" class="active" aria-current="page">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</div>
+
+    <main>
+        <article class="blog-post">
+            <header class="blog-post-header">
+                <h1>The Mathematics of the 2026 IMO</h1>
+                <div class="meta">
+                    <span>November 28, 2026</span>
+                    <span>~30 min read</span>
+                    <span class="entry-category">Olympiad Mathematics</span>
+                </div>
+            </header>
+
+            <div class="blog-content">
+                <p>The 67th IMO was held in Shanghai in July 2026. The six problems have different surfaces, but they reward the same move: choose better coordinates, and the difficulty drops. A blackboard operation becomes Euclid on prime exponents. A geometry tangle becomes equal powers. A stick game becomes subset sums. An angle game becomes multiples of one angle. An inequality becomes a rigid dynamical system. A greedy sequence becomes periodic divisibility.</p>
+
+                <p>The statements and score data come from the official <a href="https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf" target="_blank" rel="noopener">English problem paper</a>, <a href="https://www.imo-official.org/problems/2026" target="_blank" rel="noopener">problems page</a>, and <a href="https://www.imo-official.org/results/individual/year/2026/" target="_blank" rel="noopener">individual results archive</a>. MOHS ratings are Evan Chen's subjective <a href="https://web.evanchen.cc/upload/MOHS-hardness.pdf" target="_blank" rel="noopener">hardness judgments</a>, not official labels.</p>
+
+                <p>There is no public official 2026 solutions document on the IMO site; the shortlist PDF is listed only after IMO 2027. So each main line below follows the public AoPS wiki page and linked discussion, rewritten in my own words with compressed steps filled in. P3 and P4 were cross-checked against EulerSolve. Sections labelled <strong>Extension</strong> are clearly separated; they contain my own variants plus explicitly credited remarks from secondary sources.</p>
+
+                <h2>The six problems at a glance</h2>
+
+                <p>Scores are computed from the 666 official individual score records.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Area / result</th>
+                            <th>MOHS</th>
+                            <th>Average score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>P1</td>
+                            <td>Number theory; terminal value is $\prod_p p^{\gcd_p}$ of initial exponents</td>
+                            <td>5M, very easy</td>
+                            <td>5.48 / 7 (78.2%)</td>
+                        </tr>
+                        <tr>
+                            <td>P2</td>
+                            <td>Geometry; $OM=ON$ via equal powers</td>
+                            <td>30M, medium-hard</td>
+                            <td>1.70 / 7 (24.3%)</td>
+                        </tr>
+                        <tr>
+                            <td>P3</td>
+                            <td>Combinatorial game; $c_n=\dfrac{2^n}{2^{n+1}-1}$</td>
+                            <td>45M, super hard</td>
+                            <td>0.60 / 7 (8.6%)</td>
+                        </tr>
+                        <tr>
+                            <td>P4</td>
+                            <td>Geometry game; Mulan wins iff $\theta=180^\circ/n$</td>
+                            <td>15M, somewhat easy</td>
+                            <td>5.07 / 7 (72.4%)</td>
+                        </tr>
+                        <tr>
+                            <td>P5</td>
+                            <td>Functional inequality; $f(x)=x+c$, $c\ge 0$</td>
+                            <td>25M, medium</td>
+                            <td>2.97 / 7 (42.5%)</td>
+                        </tr>
+                        <tr>
+                            <td>P6</td>
+                            <td>Number theory; eventual relation $a_{n+T}=a_n+L$</td>
+                            <td>40M, hard</td>
+                            <td>0.40 / 7 (5.7%)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>The spread is striking. P1 and P4 had 443 and 339 perfect scores; P3 and P6 were the wall, with 507 and 557 zeros. P5 was almost binary: exactly 151 zeros and 151 sevens. The mathematics behind those numbers is the subject of the rest of the article.</p>
+
+                <h2>Problem 1: a Euclidean algorithm on prime exponents</h2>
+
+                <p><strong>Problem.</strong> There are 2026 integers greater than 1 on a blackboard. A move chooses two entries $m,n&gt;1$ and replaces them by $\gcd(m,n)$ and $\operatorname{lcm}(m,n)/\gcd(m,n)$. Prove that after finitely many moves exactly one integer $M&gt;1$ remains, and that it is independent of the choices.</p>
+
+                <p class="source-note">Main solution source: AoPS wiki, 2026 IMO Problem 1, and the linked discussion. The exponent-wise invariant is stated carefully here rather than compressed into a misleading “gcd is invariant” sentence.</p>
+
+                <p>Fix a prime $p$. If $\nu_p(t)$ is the exponent of $p$ in $t$, then a move on $m,n$ sends the two exponents $(x,y)$ to $(\min(x,y),|x-y|)$. For $x\le y$, this is just $(x,y-x)$, the subtractive Euclidean step, and $\gcd(x,y-x)=\gcd(x,y)$.</p>
+
+                <p>Now prove termination. Let $P$ be the product of the current board entries and let $k$ be the number of entries greater than 1. If $\gcd(m,n)&gt;1$, then $P$ strictly decreases. If $\gcd(m,n)=1$, then $P$ is unchanged but $k$ decreases by 1. Thus the pair $(P,k)$ decreases lexicographically, so the process stops. It cannot stop with two entries greater than 1, and it cannot stop with none: two entries $m,n&gt;1$ never become two 1s. So exactly one $M&gt;1$ remains.</p>
+
+                <p>For uniqueness, set
+                \[G_p=\gcd\big(\nu_p(t_1),\dots,\nu_p(t_{2026})\big)\]
+                for the current board. A move replaces two exponents $x,y$ by $x,y-x$ up to order, so $G_p$ is unchanged. At the end only one exponent is nonzero, and it equals $G_p$. Hence, if the starting numbers are $a_1,\dots,a_{2026}$,
+                \[\nu_p(M)=\gcd\big(\nu_p(a_1),\dots,\nu_p(a_{2026})\big)\]
+                for every prime $p$. This pins down $M$ prime by prime.</p>
+
+                <p><strong>Extension.</strong> For any finite number $N\ge2$ of starting integers,
+                \[M=\prod_{p\mid a_1\cdots a_N}p^{\gcd(\nu_p(a_1),\dots,\nu_p(a_N))}.\]
+                This $M$ is the largest $d$ such that every $a_i$ is a perfect $d$-th power. It is usually not the ordinary gcd: $2^6$ and $2^{10}$ have ordinary gcd $2^6$, but the board ends at $2^{\gcd(6,10)}=2^2$. The right mental model is a vector $(\nu_p(a))_p$ in a nonnegative lattice. Moves never mix primes, so the board runs many Euclidean algorithms in parallel; the product/entry count argument proves they really finish together.</p>
+
+                <p>Once termination is proved, independence of order is almost formal. The invariant $G_p$ forces the final exponent for each prime, and the terminal state has at most one nonzero exponent per prime. Allowing initial 1s only adds dead entries. Allowing zeros is not meaningful here because every starting entry is greater than 1. The structure is a small model of a common olympiad pattern: find a stopping rule, classify terminal states, then use an invariant to make the terminal state unique.</p>
+
+                <h2>Problem 2: geometry as a statement about powers</h2>
+
+                <p><strong>Problem.</strong> Let $ABC$ be a triangle and let $M,N$ be the midpoints of $AB,AC$. Points $K,L$ lie strictly inside triangles $BMC$ and $BNC$, with $K$ inside $ABL$ and $L$ inside $ACK$. Suppose
+                \[\angle KBA=\angle ACL,\qquad \angle LBK=\angle LNC,\qquad \angle LCK=\angle BMK.\]
+                Let $O$ be the circumcentre of $AKL$. Prove $OM=ON$.</p>
+
+                <p class="source-note">Main solution source: the AoPS wiki Problem 2 page and linked discussion/video. The cyclic quadrilateral steps and the radical-axis/power-of-a-point finish are from that material, written here with directed lengths.</p>
+
+                <p>The conclusion looks metric, but for the circle $(AKL)$ it is equivalent to saying that $M$ and $N$ have equal powers. Once that is the goal, the angle conditions become recognizable: each one announces a cyclic quadrilateral.</p>
+
+                <p>Let $X=BK\cap AC$ and $Y=CL\cap AB$. Using directed angles modulo $180^\circ$, the three hypotheses give $B,Y,X,C$ cyclic, $X,N,L,B$ cyclic, and $Y,M,K,C$ cyclic. Since $MN\parallel BC$, the first cyclicity also gives $M,Y,X,N$ cyclic. Therefore
+                \[AB\cdot AY=AC\cdot AX.\]</p>
+
+                <p>Let $C'$ be the second intersection of $AC$ with $(YMKC)$, and define $B'$ analogously on $(XNLB)$. Power of $A$ gives
+                \[AC'\cdot AC=AY\cdot AM=AX\cdot AN=AX\cdot\frac{AC}{2},\]
+                so $C'$ is the midpoint of $AX$. Similarly $B'$ is the midpoint of $AY$. Let $E,F$ be the midpoints of $BY,CX$.</p>
+
+                <p>Now let $K'$ be the second intersection of $XK$ with $(YMKC)$. Since $C'$ and $F$ are corresponding midpoints,
+                \[XK\cdot XK'=XC'\cdot XC=XA\cdot XF,\]
+                so $A,F,K,K'$ are cyclic. Similarly,
+                \[BK\cdot BK'=BM\cdot BY=BE\cdot BA,\]
+                so $A,E,K,K'$ are cyclic. Hence $A,E,F,K$ are concyclic, and the same argument on the other side puts $L$ on the same circle. Thus $(AEF)=(AKL)$, with centre $O$. Boundary cases such as $X=N$, $Y=M$, or $K'=K$ are read as tangent-power equalities; the same directed formulas remain valid.</p>
+
+                <p>Finally compare powers using the lines $AB$ and $AC$:
+                \[\operatorname{Pow}_{(AKL)}(M)=\overline{MA}\,\overline{ME}
+                =\tfrac12\overline{MA}\,\overline{AY}
+                =\tfrac12\overline{NA}\,\overline{AX}
+                =\overline{NA}\,\overline{NF}
+                =\operatorname{Pow}_{(AKL)}(N).\]
+                If the radius is $\rho$, then $OM^2-\rho^2=ON^2-\rho^2$, so $OM=ON$.</p>
+
+                <p><strong>Extension.</strong> The general principle is simple: for a circle $\Gamma$ with centre $O$ and radius $\rho$, equal powers of two points $P,Q$ mean $OP=OQ$, so $O$ lies on the perpendicular bisector of $PQ$. P2 is an elaborate way of forcing $M,N$ into that position. With two circles, the corresponding language is the radical axis. The angle conditions are useful because they tell us which circles to compare.</p>
+
+                <p>Midpoints are essential. Suppose $AM/AB=\lambda$ and $AN/AC=\mu$, while $E,F$ still bisect $BY,CX$. Then
+                \[ME=\frac{AY}{2}+\left(\frac12-\lambda\right)AB,\qquad
+                NF=\frac{AX}{2}+\left(\frac12-\mu\right)AC.\]
+                Since $AB\cdot AY=AC\cdot AX$, the first terms on the two power sides agree only when $\lambda=\mu$, and the extra quadratic terms agree only in special cases such as $AB=AC$ or $\lambda=\mu=1/2$. So $\lambda=\mu=1/2$ is exactly the condition that makes the universal conclusion work. A weighted analogue would need a different power invariant; the midpoint case does not survive arbitrary rescaling.</p>
+
+                <h2>Problem 3: the stick-cutting minimax theorem</h2>
+
+                <p><strong>Problem.</strong> Liu marks at most $n$ points on a stick of length 1, then Xiang marks at most $n$ distinct further points. The stick is cut at all marked points, and the players take turns claiming any unclaimed piece, Liu first. Both play optimally. Determine the largest $c=c_n$ that Liu can guarantee.</p>
+
+                <p class="source-note">Main solution source: AoPS wiki, 2026 IMO Problem 3, and the linked discussion. EulerSolve was used only to cross-check the subset-sum/tree structure.</p>
+
+                <p>The answer is
+                \[c_n=\frac{2^n}{2^{n+1}-1}.\]
+                Liu needs a division robust against every refinement; Xiang needs a refinement that works against every division. The bridge is a subset-sum gap.</p>
+
+                <p>Allow zero-length pieces for unused marks. Once final lengths are sorted as $x_1\ge\dots\ge x_{2n+1}\ge0$, optimal claiming gives Liu the odd-indexed pieces. Define
+                \[G=x_1-x_2+x_3-\dots+x_{2n+1}.\]
+                Liu receives $(1+G)/2$, so the problem is to find the value of $G$ he can force.</p>
+
+                <p>For Liu's initial lengths $a_1,\dots,a_{n+1}$, set
+                \[\Delta=\min_{\substack{\varepsilon_i\in\{-1,0,1\}\\(\varepsilon_1,\dots,\varepsilon_{n+1})\ne0}}
+                \left|\sum_{i=1}^{n+1}\varepsilon_i a_i\right|.\]
+                This is the smallest distance between two subset sums obtained from different subsets; it can be 0 if two such sums are equal. We claim the optimal $G$ is exactly $\Delta$.</p>
+
+                <p><strong>Liu's lower bound.</strong> Let $d_i=x_{2i-1}-x_{2i}\ge0$ for $1\le i\le n$ and $d_{n+1}=x_{2n+1}$, so $G=\sum d_i$. Build a graph whose vertices are Liu's initial segments plus a dummy vertex of length 0. Join the two segments containing $x_{2i-1},x_{2i}$ with an edge of weight $d_i$, and join the dummy vertex to the segment containing $x_{2n+1}$ with weight $d_{n+1}$. There are $n+2$ vertices and $n+1$ edges, so some component is a tree. Ignore it if it is the isolated dummy vertex; otherwise bipartition it. For that component,
+                \[\left|\sum_{i\in U}a_i-\sum_{j\in V}a_j\right|\le\sum_{e\in T}d_e\le G.\]
+                The left side is one of the signed sums in the definition of $\Delta$, possibly 0, so $\Delta\le G$.</p>
+
+                <p><strong>Xiang's upper bound.</strong> Choose disjoint $S,T$ with $\Sigma(S)-\Sigma(T)=\Delta$. Xiang aligns the total length of $T$ against the beginning of the total length of $S$. At each boundary of $T$, including its far end, he cuts the matching point inside $S$; at each internal boundary of $S$, he cuts the matching point inside $T$. He bisects every initial segment outside $S\cup T$. If $|S|=s$ and $|T|=t$, this uses at most $t+(s-1)+(n+1-s-t)=n$ cuts. Equal pieces pair off in the alternating sum, leaving only the overhang $\Delta$, so $G\le\Delta$.</p>
+
+                <p>Finally choose lengths proportional to $1,2,4,\dots,2^n$. The total is $2^{n+1}-1$, and binary uniqueness gives $\Delta=1/(2^{n+1}-1)$. Hence
+                \[c_n=\frac{1+\Delta}{2}=\frac{2^n}{2^{n+1}-1}.\]</p>
+
+                <p><strong>Extension.</strong> The proof actually solves every fixed initial division: its game value is $\Delta(a_1,\dots,a_{n+1})$. Among $n+1$ positive lengths summing to 1, the powers-of-two division is the unique maximizer. There are $2^{n+1}$ subset sums in $[0,1]$, so the $2^{n+1}-1$ consecutive gaps sum to 1; hence some gap is at most $1/(2^{n+1}-1)$, giving $\Delta\le1/(2^{n+1}-1)$. Equality forces all subset sums to be equally spaced by $d=1/(2^{n+1}-1)$, which forces one segment of length $d$, then one of length $2d$, then $4d$, and so on.</p>
+
+                <p>The greedy heuristic “always bisect the longest piece” fails here. Xiang's optimal cut is global: find two close subset sums and pair almost everything. Variants change the score function or the number of available cuts. If Liu uses fewer than $n$ marks, Xiang can refine enough to force $G=0$. A circle, a graph, or simultaneous claiming would replace the alternating sum by a different invariant. The IMO version is special because the final claiming score is exactly one alternating sum and both players have the same cut budget.</p>
+
+                <h2>Problem 4: a game about multiples of an angle</h2>
+
+                <p><strong>Problem.</strong> Shan-Yu and Mulan play a game. Let $\theta$ be an angle with $0^\circ\lt\theta\lt180^\circ$, known to both players. Shan-Yu chooses an initial triangle. If the current triangle has an angle $\theta$, Mulan wins. Otherwise Mulan cuts from a non-vertex point on the perimeter to the opposite vertex, splitting the triangle into two triangles, and Shan-Yu discards one. For which $\theta$ can Mulan guarantee a finite win?</p>
+
+                <p class="source-note">Main solution source: the AoPS discussion thread for 2026 IMO Problem 4 and indexed material associated with the AoPS wiki page. The proof below is the standard multiple-angle/safe-angle argument.</p>
+
+                <p>The answer is
+                \[\theta=\frac{180^\circ}{n}\quad\text{for an integer }n\ge2.\]</p>
+
+                <p>First, if a triangle has an angle $k\theta$ for some positive integer $k$, Mulan can win. She cuts that angle into $\theta$ and $(k-1)\theta$. Whatever Shan-Yu discards, a surviving child has a positive multiple of $\theta$ with smaller multiplier, so induction finishes.</p>
+
+                <p>Now suppose $180^\circ=n\theta$. Drop an altitude; one resulting right triangle has an acute angle $B\le45^\circ$. If $n$ is even, its right angle is already a multiple of $\theta$, so Mulan wins by the observation. If $n$ is odd and $n\ge3$, choose $k$ with $45^\circ\le k\theta\le90^\circ$. If $\angle B=k\theta$, Mulan already wins. Otherwise pick $D$ on the side opposite $A$ so that
+                \[\angle BAD=k\theta-\angle B.\]
+                This is possible because $0\le\angle B\le45^\circ\le k\theta\le90^\circ$. Then one child has angle $k\theta$ at $D$, and the other has the supplementary angle $180^\circ-k\theta=(n-k)\theta$. Both contain multiples of $\theta$, so Mulan wins.</p>
+
+                <p>Conversely, suppose $180^\circ$ is not a multiple of $\theta$. Call an angle safe if it is not a positive integer multiple of $\theta$, and call a triangle safe if all three angles are safe. An equilateral triangle is safe: if $60^\circ=k\theta$, then $180^\circ=3k\theta$, contradiction.</p>
+
+                <p>Shan-Yu keeps the triangle safe. For a cut $AD$, write $x=\angle BAD$, $y=\angle DAC$, $u=\angle ADB$, $v=\angle ADC$. Then $u+v=180^\circ$, and the parent angles include $x+y$, $v-x$, and $u-y$, all safe. If both children were unsafe, then since the inherited angles $B,C$ are safe, one of $x,u$ and one of $y,v$ would be multiples of $\theta$. The four possibilities give contradictions: $x,y$ make $x+y$ a multiple; $x,v$ make $v-x$ a multiple; $u,y$ make $u-y$ a multiple; $u,v$ make $180^\circ$ a multiple. So at most one child is unsafe, and Shan-Yu keeps a safe child forever.</p>
+
+                <p><strong>Extension.</strong> The winning side gives a finite bound. Once a triangle contains $k\theta$, Mulan needs at most $k-1$ further cuts to reach $\theta$. If $n$ is even, the altitude already exposes $(n/2)\theta$; if $n$ is odd, one more cut exposes $k\theta$ or $(n-k)\theta$. Thus the win is constructive, not merely nonconstructive.</p>
+
+                <p>The losing side is an invariant about forbidden sets. Let $F$ be the positive multiples of $\theta$ below $180^\circ$. The strategy works because $F$ is closed under positive sums and positive differences, while $180^\circ\notin F$. For any such $F$, a triangle avoiding $F$ can be kept forever by the same four-case check. If $F$ became dense, or if $180^\circ\in F$, the invariant would fail. Variants where Shan-Yu chooses the kept child, or where the target is a finite list of angles, lead to different semigroup questions; the clean divisor answer depends on having one generating angle.</p>
+
+                <h2>Problem 5: an inequality that forces rigidity</h2>
+
+                <p><strong>Problem.</strong> Find all $f:\mathbb R_{&gt;0}\to\mathbb R_{&gt;0}$ such that for all $x,y&gt;0$,
+                \[\sqrt{\frac{x^2+f(y)^2}{2}}\ \ge\ \frac{f(x)+y}{2}\ \ge\ \sqrt{x f(y)}.\]</p>
+
+                <p class="source-note">Main solution source: AoPS wiki, 2026 IMO Problem 5, especially the iterate-based solution. The calculus variant in the extension is from Evan Chen's labelled remark.</p>
+
+                <p>The translations $f(x)=x+c$, $c\ge0$, work because the inequality becomes RMS-AM-GM for $x$ and $y+c$. For the converse, put $x=f(t)$ and $y=t$. Both outer terms become $f(t)$, so the middle term must equal them:
+                \[f(f(t))=2f(t)-t.\]
+                Thus every orbit $t,f(t),f^2(t),\dots$ is an arithmetic progression. Its step $d(t)=f(t)-t$ cannot be negative, or iteration would eventually leave the positive reals.</p>
+
+                <p>We show all positive steps are equal. Suppose an orbit from $u$ has step $A&gt;0$ and an orbit from $v$ has step $B&gt;0$, with $A&lt;B$. Put $\delta=B-A$. Apply the right inequality with $x=f^m(u)$ and $y=f^n(v)$. Writing $a_m=u+mA$ and $b_n=v+(n+1)B$, it gives
+                \[\frac{a_m+A+b_n-B}{2}\ge\sqrt{a_mb_n}
+                \quad\Longrightarrow\quad
+                (\sqrt{a_m}-\sqrt{b_n})^2\ge\delta.\]
+                For large $m$, choose $n$ with $b_n\le a_m&lt;b_{n+1}$. The gap $\sqrt{b_{n+1}}-\sqrt{b_n}=B/(\sqrt{b_{n+1}}+\sqrt{b_n})$ tends to 0, so $a_m$ can be made arbitrarily close in square root to some $b_n$. Contradiction. Hence every positive step is one constant $D&gt;0$.</p>
+
+                <p>Now rule out a mixture. Suppose $f(x)=x+D$ but $f(y)=y$. If $x&gt;y$ and $x-y\le D$, the left inequality at $(x,y)$ gives $(x+y+D)/2\le\sqrt{(x^2+y^2)/2}&lt;x$, impossible. If $x&lt;y$, applying the left inequality at the same pair with $x-y\le D$ gives a middle term at least $y$, while the RMS is less than $y$. Thus a moved point and a fixed point are more than $D$ apart.</p>
+
+                <p>That separation cannot happen on $(0,\infty)$. If $x$ is moved, every point within distance $D$ of $x$ is moved, and overlapping intervals propagate along the connected domain. So either every point is fixed, giving $c=0$, or every point is moved by the same $D$, giving $c=D$. Both work.</p>
+
+                <p><strong>Extension.</strong> Evan Chen records a shorter calculus route: substituting $x=f(u)$ and comparing the two bounds for $u$ near $y$ gives $f(y)=f(u)+(y-u)+O((y-u)^2)$, so $f(x)-x$ is constant. This is elegant but less elementary. The orbit proof shows more clearly where the constant comes from.</p>
+
+                <p>Evan also notes a stronger variant of Jason Lee: replacing RMS and GM by max and min still forces translations. The iterate identity survives even though the square-root rearrangement does not. The connectedness step is the one that uses the domain: on a disconnected union of intervals more than $D$ apart, one component could be fixed while another is translated. The inequality gives local rigidity; connectedness makes it global.</p>
+
+                <h2>Problem 6: finite primes and eventual periodicity</h2>
+
+                <p><strong>Problem.</strong> Let $a_1,a_2,\dots$ be integers greater than 1. For every $n$, $a_{n+1}$ is the smallest integer greater than $a_n$ sharing a common factor greater than 1 with each of $a_1,\dots,a_n$. Prove that there are positive integers $T,L$ such that $a_{n+T}=a_n+L$ for all $n$.</p>
+
+                <p class="source-note">Main solution source: AoPS wiki, 2026 IMO Problem 6, especially the rigorous key-term/support solution. Evan Chen's remarks appear only in the extension.</p>
+
+                <p>For $a_1=15$, the sequence begins
+                \[15,18,20,24,30,36,40,42,45,48,50,54,\dots\]
+                It is exactly the integers at least 15 divisible by one of $6,10,15$. The prime 7 in 42 does no work; 42 is admitted because it is divisible by 6. Once the useful supports are $\{2,3\},\{2,5\},\{3,5\}$, membership depends only on residues modulo 30.</p>
+
+                <p>Let $P(m)$ be the set of prime divisors of $m$, and let $\mathcal A=\{a_1,a_2,\dots\}$. Any two terms share a prime. Also, if $a_k&lt;m&lt;a_{k+1}$, some earlier $a_i$ is coprime to $m$; otherwise $m$ would have been admissible. Consequently, if $x\in\mathcal A$ and $P(x)\subseteq P(m)$ with $m\ge a_1$, then $m\in\mathcal A$.</p>
+
+                <p>Call $a_n$ a key term if no earlier key term $b$ has $P(b)\subseteq P(a_n)$. Thus key terms record minimal prime supports. They are finite. To see this, let $Q=P(a_1)$, let $q_0$ be its largest prime, and set $C=a_1q_0$. If a key term $x&gt;C$ introduced a new prime $p$, choose $q\in P(x)\cap Q$ and put $S=P(x)\setminus\{p\}$, $r=\prod_{s\in S}s$. Choose the least power $rq^t\ge a_1$. This number $y$ is below $x$: either $r\ge a_1$, so $y=r&lt;rp\le x$, or minimality gives $y&lt;a_1q\le C&lt;x$. Moreover $P(y)=S$. Every earlier key term intersects $S$, because $p$ was new, so $y$ shares a factor with every earlier term and must belong to $\mathcal A$. Then some earlier key support is contained in $P(y)\subseteq P(x)$, contradicting that $x$ was key. So only finitely many new primes appear, and with finitely many subsets there are finitely many key terms $b_1,\dots,b_s$.</p>
+
+                <p>With $d_j=\operatorname{rad}(b_j)$, the previous paragraph gives, for every $m\ge a_1$,
+                \[m\in\mathcal A\iff d_j\mid m\text{ for some }j.\]
+                Let $L=\operatorname{lcm}(d_1,\dots,d_s)$. Since every $d_j\mid L$, divisibility by $d_j$ is unchanged when $m$ is replaced by $m+L$. So membership is periodic on integers at least $a_1$. Let $T$ be the number of accepted integers in $[a_1,a_1+L)$. Translation by $L$ preserves order and membership, hence $a_{n+T}=a_n+L$.</p>
+
+                <p><strong>Extension.</strong> If $a_1=p^e$, every later term must be divisible by $p$, and every multiple of $p$ at least $a_1$ is eventually accepted. The sequence is therefore $p^e,p^e+p,p^e+2p,\dots$, so the period is $p$ and there is one term per block. Exponents never matter elsewhere either: a key term $2^{100}3^7$ contributes only the support $\{2,3\}$ and the test $6\mid m$.</p>
+
+                <p>For $a_1=15$, the key supports appear in the order $\{3,5\},\{2,3\},\{2,5\}$; their radicals are $15,6,10$, with lcm 30. The accepted residues modulo 30 are multiples of one of those radicals, giving 15, 18, 20, 24, 30, 36, 40, 42 in each block from 15 onward, so $T=8$. Evan Chen notes that the finiteness bound can be sharpened, and that no purely combinatorial analogue works without an arithmetic input about primes. The proof is not just “finitely many subsets”: it uses the fact that a new prime support should have forced a smaller number built from old primes. Once rules start counting multiplicities or requiring several previous terms, the radical reduction can break.</p>
+
+                <h2>Connections across the six problems</h2>
+
+                <p>Three habits recur. The first is compression: P1 reduces 2026 integers to one exponent-gcd per prime, P3 reduces infinitely many refinements to subset sums, and P6 reduces an infinite sequence to a finite antichain. The second is stopping: P1 needs a monovariant, P3 needs a strategy, and P4 needs a finite route to the target angle. The third is invariance: primewise gcd, power of a point, alternating sum, orbit step, and divisibility pattern modulo a period.</p>
+
+                <p>The labels on the page are signposts, not fences. P2 and P4 are geometric on the surface but become circle powers and additive multiples. P3 and P6 look like a game and a sequence but become additive combinatorics and finite-state arithmetic. P5 looks analytic but is almost pure algebra. The score data track this: P1 and P4 hide their key language well enough for many solvers, P5 hinges on one substitution, and P3 and P6 require two insights that must be joined.</p>
+
+                <h2>Conclusion</h2>
+
+                <p>The 2026 IMO is memorable less for any single trick than for the consistency of its hidden structure. A well-chosen coordinate and an honest account of the source can turn a page of notation into a short idea. That is what I have tried to do here: keep the main lines anchored to AoPS material and keep extensions separate.</p>
+
+                <h2>References and further reading</h2>
+
+                <ul>
+                    <li><a href="https://www.imo-official.org/problems/2026" target="_blank" rel="noopener">IMO 2026 Problems</a>, International Mathematical Olympiad.</li>
+                    <li><a href="https://www.imo-official.org/assets/documents/problems/2026/2026_eng.pdf" target="_blank" rel="noopener">IMO 2026 English problem paper</a>.</li>
+                    <li><a href="https://www.imo-official.org/results/individual/year/2026/" target="_blank" rel="noopener">IMO 2026 individual results</a>, used for score statistics.</li>
+                    <li>AoPS wiki: <a href="https://artofproblemsolving.com/wiki/index.php?title=2026_IMO_Problems%2FProblem_1" target="_blank" rel="noopener">Problem 1</a>, <a href="https://artofproblemsolving.com/wiki/index.php?title=2026_IMO_Problems%2FProblem_2" target="_blank" rel="noopener">Problem 2</a>, <a href="https://artofproblemsolving.com/wiki/index.php?title=2026_IMO_Problems%2FProblem_3" target="_blank" rel="noopener">Problem 3</a>, <a href="https://artofproblemsolving.com/wiki/index.php?title=2026_IMO_Problems%2FProblem_4" target="_blank" rel="noopener">Problem 4</a>, <a href="https://artofproblemsolving.com/wiki/index.php?title=2026_IMO_Problems%2FProblem_5" target="_blank" rel="noopener">Problem 5</a>, <a href="https://artofproblemsolving.com/wiki/index.php?title=2026_IMO_Problems%2FProblem_6" target="_blank" rel="noopener">Problem 6</a>.</li>
+                    <li>AoPS discussion threads: <a href="https://aops.com/community/p38664896" target="_blank" rel="noopener">P1</a>, <a href="https://aops.com/community/p38664791" target="_blank" rel="noopener">P2</a>, <a href="https://aops.com/community/p38664789" target="_blank" rel="noopener">P3</a>, <a href="https://aops.com/community/p38677129" target="_blank" rel="noopener">P4</a>, <a href="https://aops.com/community/p38677166" target="_blank" rel="noopener">P5</a>, <a href="https://aops.com/community/p38677077" target="_blank" rel="noopener">P6</a>.</li>
+                    <li><a href="https://eulersolve.org/imo/2026/3/" target="_blank" rel="noopener">EulerSolve, IMO 2026 Problem 3</a> and <a href="https://eulersolve.org/imo/2026/4/" target="_blank" rel="noopener">EulerSolve, IMO 2026 Problem 4</a>, used only to cross-check P3/P4.</li>
+                    <li>Evan Chen, <a href="https://web.evanchen.cc/exams/IMO-2026-notes.pdf" target="_blank" rel="noopener">IMO 2026 Solution Notes</a>, used for MOHS/proposer context and explicitly labelled extension remarks, not as the source of the main solutions.</li>
+                    <li>Evan Chen, <a href="https://web.evanchen.cc/upload/MOHS-hardness.pdf" target="_blank" rel="noopener">Math Olympiad Hardness Scale</a>, dated 22 July 2026.</li>
+                    <li>Dragomir Grozev, <a href="https://dgrozev.wordpress.com/2026/08/13/imo-2026-problem-3-and-beyond" target="_blank" rel="noopener">IMO 2026, Problem 3, and Beyond</a>.</li>
+                    <li>Dragomir Grozev, <a href="https://dgrozev.wordpress.com/2026/08/24/imo-2026-problem-6-a-gold-medal-solution" target="_blank" rel="noopener">IMO 2026, Problem 6: A Gold Medal Solution</a>.</li>
+                </ul>
+
+                <div class="entry-navigation">
+                    <a href="blog.html" class="entry-nav-link">← Back to Blog</a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p class="site-footer">© 2026 Kasieobi Udumaga <span class="site-version" data-site-version></span></p>
+    </footer>
+
+    <script src="content-loader.js"></script>
+    <script src="script.js"></script>
+    <script src="search-enhancer.js"></script>
+</body>
+</html>

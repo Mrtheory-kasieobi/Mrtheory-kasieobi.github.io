@@ -154,6 +154,15 @@
       "priority": 90
     },
     {
+      "title": "Isomorphisms, Automorphisms, and the Symmetries of Groups",
+      "section": "Blog",
+      "url": "2026-12-02-isomorphisms-automorphisms-group-symmetries.html",
+      "description": "Exploring structural equivalence, permutation representations, and internal symmetries in abstract algebra.",
+      "content": "group axioms closure associativity identity inverses cyclic group order of an element group isomorphism structural equivalence isomorphic groups bijection operation preserving identity inverses element order commutativity cyclicity subgroup structure Cayley theorem permutation group symmetric group left multiplication automorphism automorphism group complex conjugation units modulo n inner automorphism conjugation center of a group central elements normal subgroup quotient group First Isomorphism Theorem kernel inner automorphism group outer automorphism group dihedral group D4 symmetries of a square rotations reflections group theory abstract algebra",
+      "keywords": ["isomorphisms", "automorphisms", "inner automorphisms", "Cayley's theorem", "conjugation", "center of a group", "quotient groups", "group theory"],
+      "priority": 90
+    },
+    {
       "title": "Algebraic Geometry",
       "section": "Research",
       "url": "research.html#interests-secondary",
@@ -461,6 +470,12 @@
       "name": "group-theory",
       "displayName": "Group Theory",
       "pages": [
+        {
+          "title": "Isomorphisms, Automorphisms, and the Symmetries of Groups",
+          "url": "2026-12-02-isomorphisms-automorphisms-group-symmetries.html",
+          "section": "Blog",
+          "excerpt": "Exploring structural equivalence, permutation representations, and internal symmetries in abstract algebra."
+        },
         {
           "title": "The Monster Group and Monstrous Moonshine",
           "url": "2026-11-22-monster-group-monstrous-moonshine.html",
