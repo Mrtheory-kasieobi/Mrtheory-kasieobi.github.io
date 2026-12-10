@@ -2367,6 +2367,24 @@ body.olympiad-paper main {
     font-size: 1.15rem;
 }
 
+.contact-info__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0.35rem;
+}
+
+.contact-info__logo svg,
+.contact-info__logo img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
 .contact-info__label {
     color: var(--muted);
     font-size: 0.7rem;
