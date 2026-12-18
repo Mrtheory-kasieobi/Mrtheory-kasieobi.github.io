@@ -1537,9 +1537,9 @@ function initMathLabSimulations() {
                         
                         resultsDiv.innerHTML = `
                             <p><strong>Relation:</strong> y = ${relation}</p>
-                            <p><strong>Vertical Line Test Result:</strong> ${isFunction ? "✓ PASSES" : "✗ FAILS"}</p>
+                            <p><strong>Vertical Line Test Result:</strong> ${isFunction ? "✓ Passes" : "✗ Fails"}</p>
                             <p><strong>Explanation:</strong> ${reason}</p>
-                            <p><strong>What this means:</strong> ${isFunction ? "This relation IS a function - each input has exactly one output." : "This relation is NOT a function - some inputs have multiple outputs."}</p>
+                            <p><strong>What this means:</strong> ${isFunction ? "This relation is a function - each input has exactly one output." : "This relation is not a function - some inputs have multiple outputs."}</p>
                         `;
                     } else {
                         // 3D function - always a function (z = f(x,y) always gives one z for each (x,y))
@@ -1547,7 +1547,7 @@ function initMathLabSimulations() {
                         
                         resultsDiv.innerHTML = `
                             <p><strong>Relation:</strong> z = f(x,y) = ${relation}</p>
-                            <p><strong>Vertical Line Test Result:</strong> ✓ PASSES (3D functions always pass)</p>
+                            <p><strong>Vertical Line Test Result:</strong> ✓ Passes (3D functions always pass)</p>
                             <p><strong>Explanation:</strong> For each (x,y) pair, there is exactly one z-value.</p>
                             <p><strong>Domain:</strong> x ∈ [${xmin}, ${xmax}], y ∈ [${ymin}, ${ymax}]</p>
                             <p><strong>3D Visualization:</strong> Points are colored by height (blue = low, purple = high)</p>
