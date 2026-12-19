@@ -5784,3 +5784,75 @@ body > footer .site-footer {
         color: inherit;
     }
 }
+
+/* Research page: two dark section-description banners only (text contrast fix) */
+body.research-page #publications > .section-header,
+body.research-page #working-investigations > .section-header {
+    background: #14212c;
+    border: 1px solid #2a3f55;
+    border-bottom: 1px solid #2a3f55;
+    padding: 1rem 1.25rem 1rem 1.25rem;
+    color: #dbe7f2;
+}
+
+body.research-page #publications > .section-header h2,
+body.research-page #working-investigations > .section-header h2 {
+    color: #f7fbff;
+}
+
+body.research-page #publications > .section-header h2::before,
+body.research-page #working-investigations > .section-header h2::before {
+    background: #8fb3da;
+}
+
+body.research-page #publications > .section-header p,
+body.research-page #working-investigations > .section-header p {
+    color: #dbe7f2;
+}
+
+/* Research notes header must remain default/light (not a dark banner) */
+body.research-page #research-notes > .section-header {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 0.7rem;
+    color: inherit;
+}
+
+body.research-page #research-notes > .section-header h2 {
+    color: var(--navy);
+}
+
+body.research-page #research-notes > .section-header h2::before {
+    background: var(--royal);
+}
+
+body.research-page #research-notes > .section-header p {
+    color: var(--muted);
+}
+
+/* Keep research cards light (original styling) - do not darken */
+body.research-page #no-publications-placeholder.no-publications,
+body.research-page #no-investigations-placeholder.placeholder-content {
+    background: var(--light-blue);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--royal);
+}
+
+body.research-page #no-publications-placeholder.no-publications h3,
+body.research-page #no-investigations-placeholder.placeholder-content h3 {
+    color: var(--navy);
+}
+
+body.research-page #no-publications-placeholder.no-publications p,
+body.research-page #no-publications-placeholder.no-publications .no-pub-message,
+body.research-page #no-investigations-placeholder.placeholder-content p,
+body.research-page #no-investigations-placeholder.placeholder-content .placeholder-message {
+    color: var(--text);
+}
+
+body.research-page #no-publications-placeholder.no-publications svg,
+body.research-page #no-investigations-placeholder.placeholder-content svg {
+    color: var(--royal);
+}
