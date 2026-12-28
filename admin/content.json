@@ -34,12 +34,6 @@
           "description": "Course catalog and teaching materials"
         },
         {
-          "path": "notes.html",
-          "name": "Notes",
-          "editable": false,
-          "description": "Mathematical notes and articles"
-        },
-        {
           "path": "blog.html",
           "name": "Blog",
           "editable": false,
@@ -131,7 +125,7 @@
           "path": "expository.html",
           "name": "Expository Writing",
           "editable": true,
-          "description": "Olympiad mathematics and a unified archive of mathematical expositions"
+          "description": "Informal expositions and a unified archive of mathematical expositions"
         }
       ]
     }

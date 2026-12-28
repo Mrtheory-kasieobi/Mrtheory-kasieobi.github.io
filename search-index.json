@@ -19,12 +19,12 @@
       "priority": 100
     },
     {
-      "title": "Notes",
-      "section": "Notes",
-      "url": "notes.html",
+      "title": "Informal Expositions",
+      "section": "Expository Writing",
+      "url": "expository.html#informal-expositions",
       "description": "Collection of mathematical notes on ideas, results, proofs, examples, and connections across different areas of mathematics.",
-      "content": "mathematical notes proofs examples techniques theorems concepts mathematical archive ideas results connections different areas of mathematics",
-      "keywords": ["notes", "mathematics", "proofs", "examples", "techniques", "theorems"],
+      "content": "informal expositions mathematical notes proofs examples techniques theorems concepts mathematical archive ideas results connections different areas of mathematics",
+      "keywords": ["notes", "informal expositions", "mathematics", "proofs", "examples", "techniques", "theorems"],
       "priority": 100
     },
     {
@@ -418,11 +418,11 @@
   "expository": {
     "sections": [
       {
-        "title": "Olympiad Mathematics",
+        "title": "Informal Expositions",
         "section": "Expository Writing",
-        "url": "expository.html#olympiad",
-        "content": "olympiad mathematics contest problems solutions commentary number theory geometry combinatorics inequalities",
-        "keywords": ["olympiad", "contest", "number theory", "combinatorics", "geometry"]
+        "url": "expository.html#informal-expositions",
+        "content": "informal expositions mathematical notes proofs examples techniques theorems concepts ideas results connections",
+        "keywords": ["notes", "informal exposition", "proofs", "examples", "techniques"]
       },
       {
         "title": "Formal Mathematical exposition",

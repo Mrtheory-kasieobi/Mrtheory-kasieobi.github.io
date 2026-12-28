@@ -21,7 +21,6 @@ $pages = [
         'contact.html' => 'Contact',
         'research.html' => 'Research',
         'teaching.html' => 'Teaching',
-        'notes.html' => 'Notes',
         'blog.html' => 'Blog',
         'Track.html' => 'Track and Field'
     ],

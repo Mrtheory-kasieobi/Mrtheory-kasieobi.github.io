@@ -53,7 +53,6 @@ class AdminHandler(http.server.SimpleHTTPRequestHandler):
                     'research.html': 'Research',
                     'about.html': 'About',
                     'contact.html': 'Contact',
-                    'notes.html': 'Notes',
                     'blog.html': 'Blog',
                     'courses/lecture-notes-1.html': 'Lecture Notes 1',
                     'courses/lecture-notes-2.html': 'Lecture Notes 2',

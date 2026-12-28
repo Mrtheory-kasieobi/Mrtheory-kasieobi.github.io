@@ -52,7 +52,6 @@ const pages = {
         { path: 'contact.html', name: 'Contact' },
         { path: 'research.html', name: 'Research' },
         { path: 'teaching.html', name: 'Teaching' },
-        { path: 'notes.html', name: 'Notes' },
         { path: 'blog.html', name: 'Blog' },
         { path: 'Track.html', name: 'Track and Field' }
     ],

@@ -53,7 +53,6 @@ Then visit http://localhost:5501/admin/
 - Contact (contact.html)
 - Research (research.html)
 - Teaching (teaching.html)
-- Notes (notes.html)
 - Blog (blog.html)
 - Track and Field (Track.html)
 
@@ -67,7 +66,7 @@ Then visit http://localhost:5501/admin/
 - Linear Algebra
 
 ### Expository Writing
-- Olympiad Mathematics
+- Informal Expositions
 - Formal Mathematical exposition
 
 ## Editor Features

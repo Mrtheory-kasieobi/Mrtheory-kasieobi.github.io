@@ -8,7 +8,7 @@ content is loaded client-side from `content.json` via `content-loader.js`, and
 MathJax (via CDN) renders math notation.
 
 ## Tech stack
-- Plain HTML pages (one per section: `index.html`, `about.html`, `notes.html`,
+- Plain HTML pages (one per section: `index.html`, `about.html`, `expository.html`,
   `teaching.html`, `research.html`, etc., plus many pages under `courses/`).
 - `style.css` - shared site styling.
 - `script.js` - site behavior (nav, search, etc.).

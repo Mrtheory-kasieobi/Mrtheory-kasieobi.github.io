@@ -11,6 +11,7 @@
     --navy: #14212c;
     --navy-soft: #dbe6ef;
     --blue: #2f4a74;
+    --link: #1a5fb4;
     --royal: #2f4a74;
     --button-bg: #2f4a74;
     --light-blue: #d6e2ec;
@@ -591,16 +592,15 @@ main hr {
 }
 
 main a {
-    color: #2f4a74;
-    text-decoration: underline;
-    text-decoration-color: #9fb3c9;
-    text-underline-offset: 3px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 main a:hover,
 main a:focus-visible {
-    color: var(--navy);
-    text-decoration-color: var(--navy);
+    color: #134b99;
+    text-decoration: none;
 }
 
 /* =========================================
@@ -885,15 +885,15 @@ body > footer .site-footer {
 }
 
 .interest-columns a {
-    color: var(--blue);
+    color: var(--link);
+    font-weight: 600;
     text-decoration: none;
 }
 
 .interest-columns a:hover,
 .interest-columns a:focus-visible {
-    color: var(--navy);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: #134b99;
+    text-decoration: none;
 }
 
 .recent-updates {
@@ -952,16 +952,15 @@ body > footer .site-footer {
     align-items: center;
     gap: 0.35rem;
     margin-top: 0.4rem;
-    color: var(--blue);
+    color: var(--link);
     font-size: 0.88rem;
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: rgba(141, 184, 255, 0.45);
-    text-underline-offset: 3px;
+    text-decoration: none;
 }
 
 .update-card__link:hover {
-    color: var(--navy);
+    color: #134b99;
+    text-decoration: none;
 }
 
 .update-card__link::after {
@@ -973,10 +972,9 @@ body > footer .site-footer {
 }
 
 .view-all-notes {
-    color: var(--blue);
+    color: var(--link);
     font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
 }
 
 .section-title--smaller {
@@ -1083,10 +1081,9 @@ body > footer .site-footer {
 }
 
 .article-card a {
-    color: var(--blue);
+    color: var(--link);
     font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
 }
 
 .article-card a::after {
@@ -1193,12 +1190,11 @@ body.notes-page main {
     padding: 0;
     border: 0;
     background: none;
-    color: var(--blue);
+    color: var(--link);
     font: inherit;
     font-size: 0.85rem;
     font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
     cursor: pointer;
 }
 
@@ -1656,9 +1652,9 @@ body.track-page main {
 }
 
 .track-text a {
-    color: var(--blue);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .track-prs-container {
@@ -1959,10 +1955,9 @@ body.olympiad-paper main {
 }
 
 .read-more {
-    color: var(--blue);
+    color: var(--link);
     font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
 }
 
 .sidebar {
@@ -1977,6 +1972,29 @@ body.olympiad-paper main {
     border: 1px solid var(--border);
     border-top: 3px solid var(--royal);
     background: var(--light-blue);
+}
+
+.sidebar-section a {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sidebar-section a strong {
+    color: var(--link);
+    font-weight: 600;
+}
+
+.sidebar-section a .muted {
+    color: var(--link);
+    font-weight: 600;
+}
+
+.sidebar-section a:hover,
+.sidebar-section a:hover strong,
+.sidebar-section a:hover .muted {
+    color: #134b99;
+    text-decoration: none;
 }
 
 .sidebar-title {
@@ -2214,18 +2232,17 @@ body.olympiad-paper main {
 }
 
 .award-citation a {
-    color: var(--blue);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .back-link {
     display: inline-block;
     margin-top: 1.75rem;
-    color: var(--blue);
+    color: var(--link);
     font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
 }
 
 .back-link::before {
@@ -2233,7 +2250,8 @@ body.olympiad-paper main {
 }
 
 .back-link:hover {
-    color: var(--navy);
+    color: #134b99;
+    text-decoration: none;
 }
 
 .entry-navigation {
@@ -2284,9 +2302,9 @@ body.olympiad-paper main {
 }
 
 .log-entry a {
-    color: var(--blue);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 /* =========================================
@@ -2966,9 +2984,9 @@ body.olympiad-paper main {
 }
 
 .course-resources__list a {
-    color: var(--blue);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .course-related {
@@ -4399,22 +4417,19 @@ body.home-page .intro-content p + p {
 .view-all-notes,
 .read-more,
 .back-link {
-    color: var(--accent);
+    color: var(--link);
     font-family: var(--font-sans);
     font-size: 0.82rem;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: rgba(47, 74, 116, 0.45);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .update-card__link:hover,
 .view-all-notes:hover,
 .read-more:hover,
 .back-link:hover {
-    color: var(--accent2);
-    text-decoration-color: currentColor;
+    color: #134b99;
+    text-decoration: none;
 }
 
 .recent-updates__view-all {
@@ -4478,9 +4493,9 @@ article,
 }
 
 .article-card a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .notebook-main,
@@ -4831,16 +4846,15 @@ main hr {
 }
 
 main a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: rgba(47, 74, 116, 0.38);
-    text-underline-offset: 3px;
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 main a:hover,
 main a:focus-visible {
-    color: var(--accent2);
-    text-decoration-color: var(--accent2);
+    color: #134b99;
+    text-decoration: none;
 }
 
 /* Blog articles */
