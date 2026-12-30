@@ -156,7 +156,7 @@
     {
       "title": "An Introduction to Game Theory",
       "section": "Blog",
-      "url": "2027-01-02-introduction-to-game-theory.html",
+      "url": "2027-02-04-introduction-to-game-theory.html",
       "description": "Mathematical structures of strategic decision-making, covering strategic-form games, Nash equilibrium, mixed strategies, zero-sum games, and an introductory combinatorial game.",
       "content": "game theory strategic interaction rational decision makers strategic form game players strategy set strategy space strategy profiles payoff function normal form payoff matrix best response correspondence Nash equilibrium unilateral deviation mixed strategies probability distribution simplex expected payoff Nash existence theorem fixed point Brouwer Kakutani zero sum game minimax theorem value of the game extensive form games game trees evolutionary game theory mechanism design algorithmic game theory combinatorial game impartial game winning position losing position proper positive divisor Sprague-Grundy nimber invariants parity induction",
       "keywords": ["game theory", "Nash equilibrium", "mixed strategies", "minimax theorem", "combinatorial games"],
@@ -499,7 +499,7 @@
       "pages": [
         {
           "title": "An Introduction to Game Theory",
-          "url": "2027-01-02-introduction-to-game-theory.html",
+          "url": "2027-02-04-introduction-to-game-theory.html",
           "section": "Blog",
           "excerpt": "Mathematical structures of strategic decision-making, from Nash equilibrium and mixed strategies to the minimax theorem and combinatorial games."
         }

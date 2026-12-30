@@ -6,11 +6,13 @@ on:
       - main
   workflow_dispatch:
   schedule:
-    # Jan 2 08:05 UTC = Jan 2 00:05 America/Vancouver (PST); later checks cover delays.
-    - cron: '5 8 2 1 *'
-    - cron: '35 8 2 1 *'
-    - cron: '5 14 2 1 *'
-    - cron: '15 16 2-5 1 *'
+    # 12:00 AM Feb 4 America/Vancouver is 07:00 UTC (UTC-7) or 08:00 UTC (UTC-8),
+    # depending on runner tzdata; both are covered and the gate enforces the local date.
+    - cron: '0 7 4 2 *'
+    - cron: '0 8 4 2 *'
+    - cron: '30 8 4 2 *'
+    - cron: '0 14 4 2 *'
+    - cron: '15 16 4-7 2 *'
 
 permissions:
   contents: read
@@ -40,14 +42,14 @@ jobs:
           TODAY=$(date +%F)
           echo "Current date (America/Vancouver): $TODAY"
 
-          if [ "$TODAY" \< "2027-01-02" ]; then
+          if [ "$TODAY" \< "2027-02-04" ]; then
             echo "Publication date has not been reached."
             echo "deploy_needed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          URL="https://mrtheory-kasieobi.github.io/2027-01-02-introduction-to-game-theory.html"
-          if curl -fsSL --max-time 20 "$URL" | grep -q 'name="publication_date" content="2027-01-02"'; then
+          URL="https://mrtheory-kasieobi.github.io/2027-02-04-introduction-to-game-theory.html"
+          if curl -fsSL --max-time 20 "$URL" | grep -q 'name="publication_date" content="2027-02-04"'; then
             echo "Article is already live; skipping redundant deployment."
             echo "deploy_needed=false" >> "$GITHUB_OUTPUT"
           else
