@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An introduction to game theory, covering strategic-form games, Nash equilibrium, mixed strategies, zero-sum games, and an introductory combinatorial game.">
+    <meta name="publication_date" content="2027-01-02">
+    <link rel="canonical" href="https://mrtheory-kasieobi.github.io/2027-01-02-introduction-to-game-theory.html">
+    <meta property="og:title" content="An Introduction to Game Theory">
+    <meta property="og:description" content="Mathematical structures of strategic decision-making, from Nash equilibrium to the minimax theorem.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://mrtheory-kasieobi.github.io/2027-01-02-introduction-to-game-theory.html">
+    <title>An Introduction to Game Theory | Kasieobi Udumaga</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        options: {
+          ignoreHtmlClass: 'tex2jax_ignore'
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="blog-page"><div class="site-topbar">
+<header>
+        <div class="header-controls">
+            <label class="search-bar" for="site-search">
+                <span class="search-bar__icon">⌕</span>
+                <input id="site-search" type="search" placeholder="Search site" autocomplete="off">
+            </label>
+        </div>
+        <div class="header-content">
+            <h1 class="site-title">Blog</h1>
+            <p class="site-subtitle" data-content="blog.subtitle">Learning journal and mathematical musings</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About me</a></li>
+            <li><a href="teaching.html">Teaching</a></li>
+            <li><a href="expository.html">Expository Writing</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="Track.html">Track and field</a></li>
+            <li><a href="blog.html" class="active" aria-current="page">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</div>
+
+    <main>
+        <article class="blog-post">
+            <header class="blog-post-header">
+                <h1>An Introduction to Game Theory</h1>
+                <p class="blog-post-subtitle">Mathematical Structures of Strategic Decision-Making</p>
+                <div class="meta">
+                    <span>January 2, 2027</span>
+                    <span>~12 min read</span>
+                    <span class="entry-category">Game Theory</span>
+                </div>
+            </header>
+
+            <div class="blog-content">
+                <h2>Introduction</h2>
+
+                <p>Game theory is a mathematical discipline concerned with the analysis of strategic interactions between rational decision-makers. Unlike classical optimization, where an objective is typically maximized over a fixed domain, game theory considers situations in which an individual's optimal decision depends on the decisions made by other participants.</p>
+
+                <p>This dependence creates a different mathematical landscape. Instead of searching for a single best point, we study collections of choices, one for each player, and ask when those choices are stable relative to one another. The resulting theory draws on optimization, probability, combinatorics, and fixed-point methods, and it provides a common language for models in economics, computer science, biology, and social choice.</p>
+
+                <h2>1. Mathematical Formulation of a Game</h2>
+
+                <p>The basic object in noncooperative game theory is a strategic-form game. A finite strategic-form game is defined by</p>
+                <p>\[
+                G = \left(N, (S_i)_{i \in N}, (u_i)_{i \in N}\right),
+                \]</p>
+                <p>where \(N=\{1,\ldots,n\}\) is a finite set of players, \(S_i\) is the strategy set available to player \(i\), and
+                \[
+                u_i : S \to \mathbb{R}
+                \]
+                is the payoff function of player \(i\).</p>
+
+                <p>The strategy space is the Cartesian product</p>
+                <p>\[
+                S = \prod_{i \in N} S_i.
+                \]</p>
+
+                <p>A <strong>player</strong> is one of the decision-makers in the model. A <strong>strategy</strong> \(s_i \in S_i\) is a complete choice available to player \(i\). A <strong>strategy profile</strong> is a tuple
+                \[
+                s = (s_1,\ldots,s_n) \in S,
+                \]
+                which specifies one strategy for every player simultaneously. The <strong>payoff function</strong> \(u_i\) assigns to each strategy profile a real number representing player \(i\)'s outcome. In many applications the payoff is utility, profit, or some other quantity the player seeks to maximize.</p>
+
+                <p>It is often convenient to isolate one player's choice from the rest. If \(s_{-i}\) denotes the strategies of all players except \(i\), then we write
+                \[
+                s = (s_i, s_{-i}), \qquad S_{-i} = \prod_{j \neq i} S_j.
+                \]
+                This notation emphasizes the central feature of a game: player \(i\) controls only \(s_i\), but the value \(u_i(s_i,s_{-i})\) depends on the full profile.</p>
+
+                <h2>2. Strategic Interaction and Payoff Matrices</h2>
+
+                <p>When a game has two players and each has finitely many strategies, it is often represented in <strong>normal form</strong> by a payoff matrix. Rows correspond to the row player's strategies, columns to the column player's strategies, and each cell records the resulting payoff pair.</p>
+
+                <p>Consider the following two-player game:</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>\(L\)</th>
+                            <th>\(R\)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>\(U\)</th>
+                            <td>\((3,3)\)</td>
+                            <td>\((0,5)\)</td>
+                        </tr>
+                        <tr>
+                            <th>\(D\)</th>
+                            <td>\((5,0)\)</td>
+                            <td>\((1,1)\)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>Here the row player chooses \(U\) or \(D\), and the column player chooses \(L\) or \(R\). An entry \((a,b)\) means that the row player receives payoff \(a\) and the column player receives payoff \(b\). For example, the profile \((U,R)\) yields payoff \(0\) to the row player and \(5\) to the column player.</p>
+
+                <p>The matrix makes strategic dependence explicit. If the column player chooses \(L\), then the row player compares \(u_1(U,L)=3\) with \(u_1(D,L)=5\) and prefers \(D\). If the column player chooses \(R\), then the row player compares \(0\) with \(1\) and again prefers \(D\). The same reasoning applies to the column player, whose best choice is \(R\) regardless of the row player's action. The profile \((D,R)\) is therefore stable in a sense that will be formalized next, even though both players would prefer the outcome \((3,3)\) from \((U,L)\).</p>
+
+                <h2>3. Best Responses and Nash Equilibrium</h2>
+
+                <p>To analyze rational play, we ask how a player should respond to the strategies chosen by others. Given \(s_{-i}\in S_{-i}\), the <strong>best-response correspondence</strong> of player \(i\) is</p>
+                <p>\[
+                B_i(s_{-i}) = \left\{ s_i \in S_i : u_i(s_i, s_{-i}) \ge u_i(t_i, s_{-i}) \text{ for every } t_i \in S_i \right\}.
+                \]</p>
+
+                <p>Thus \(B_i(s_{-i})\) contains every strategy that is optimal for player \(i\) against the fixed opposing profile \(s_{-i}\). It is a correspondence rather than a single-valued function because there may be ties: more than one strategy can achieve the same maximal payoff.</p>
+
+                <p>A <strong>Nash equilibrium</strong> is a strategy profile \(s^*=(s_1^*,\ldots,s_n^*)\in S\) such that
+                \[
+                s_i^* \in B_i(s_{-i}^*) \qquad \text{for every } i \in N.
+                \]</p>
+
+                <p>Equivalently,
+                \[
+                u_i(s_i^*, s_{-i}^*) \ge u_i(s_i, s_{-i}^*) \qquad \text{for all } i\in N \text{ and all } s_i\in S_i.
+                \]</p>
+
+                <p>The condition says that no player can improve their own payoff by a <strong>unilateral deviation</strong>. Each player is already choosing a best response to the others. This does not mean the outcome is socially optimal, unique, or fair; it means only that, once the profile is fixed, no single player has an incentive to change strategy alone.</p>
+
+                <p>In the matrix above, \((D,R)\) is a Nash equilibrium because \(D\) is a best response to \(R\) and \(R\) is a best response to \(D\). The profile \((U,L)\) is not an equilibrium, since each player would gain by deviating unilaterally.</p>
+                <h2>4. Mixed Strategies and Probability</h2>
+
+                <p>Not every finite game has a Nash equilibrium in pure strategies. A standard example is Matching Pennies, where one player wants to match and the other wants to mismatch: every pure profile gives one player a profitable deviation. The mathematical remedy is to enlarge the strategy space by allowing randomization.</p>
+
+                <p>Let \(S_i\) be finite. A <strong>mixed strategy</strong> for player \(i\) is a probability distribution over \(S_i\). The set of mixed strategies is the simplex
+                \[
+                \Delta(S_i)=\left\{\sigma_i : S_i \to [0,1] \;:\; \sum_{s_i\in S_i} \sigma_i(s_i)=1\right\}.
+                \]</p>
+                <p>A pure strategy is the special case where one action receives probability \(1\) and all others receive probability \(0\).</p>
+
+                <p>For a mixed strategy profile \(\sigma=(\sigma_1,\ldots,\sigma_n)\in \prod_{i\in N}\Delta(S_i)\), and assuming players randomize independently, the probability of a pure profile \(s=(s_1,\ldots,s_n)\) is
+                \[
+                \sigma(s)=\prod_{j\in N} \sigma_j(s_j).
+                \]
+                The <strong>expected payoff</strong> to player \(i\) is then
+                \[
+                u_i(\sigma)=\sum_{s\in S} \left(\prod_{j\in N} \sigma_j(s_j)\right) u_i(s).
+                \]</p>
+
+                <p>This definition extends the payoff function from \(S\) to the product of simplices by linearity in probabilities. Best responses and Nash equilibria are defined in exactly the same way, but now over mixed strategies.</p>
+
+                <p>The fundamental existence result is <strong>Nash's theorem</strong> (1950): every finite strategic-form game has at least one mixed-strategy Nash equilibrium. The proof is a fixed-point argument. One constructs a map on the compact convex set \(\prod_{i\in N}\Delta(S_i)\) that perturbs each player's strategy toward actions with higher payoff against the others. A fixed point of this map is a profile in which every player is already best responding.</p>
+
+                <p>Depending on the construction, the fixed point is supplied by Brouwer's fixed-point theorem or Kakutani's fixed-point theorem. Brouwer's theorem states that every continuous map from a nonempty compact convex subset of Euclidean space to itself has a fixed point; Kakutani's theorem extends this to suitable set-valued correspondences. The appearance of fixed-point theory is natural: an equilibrium is precisely a profile that is unchanged by the best-response operation.</p>
+
+                <h2>5. Zero-Sum Games and the Minimax Theorem</h2>
+
+                <p>A particularly important class of two-player games is the class of <strong>zero-sum games</strong>. In a two-player zero-sum game,
+                \[
+                u_1(s_1,s_2) = -u_2(s_1,s_2)
+                \qquad \text{for all } (s_1,s_2)\in S_1\times S_2.
+                \]
+                Whatever one player gains, the other loses. It is therefore enough to study the payoff function \(u=u_1\): player 1 seeks to maximize \(u\), while player 2 seeks to minimize it.</p>
+
+                <p>If player 1 commits to a mixed strategy \(\sigma_1\), player 2 can respond by minimizing \(u(\sigma_1,\sigma_2)\). A security-minded choice for player 1 is to maximize this guaranteed value:
+                \[
+                \max_{\sigma_1\in \Delta(S_1)} \min_{\sigma_2\in \Delta(S_2)} u(\sigma_1,\sigma_2).
+                \]
+                Symmetrically, player 2 can choose \(\sigma_2\) to minimize the worst-case payoff they may face:
+                \[
+                \min_{\sigma_2\in \Delta(S_2)} \max_{\sigma_1\in \Delta(S_1)} u(\sigma_1,\sigma_2).
+                \]</p>
+
+                <p>Von Neumann's <strong>minimax theorem</strong> states that for finite two-player zero-sum games these two quantities are equal:
+                \[
+                \max_{\sigma_1\in \Delta(S_1)} \min_{\sigma_2\in \Delta(S_2)} u(\sigma_1,\sigma_2)
+                =
+                \min_{\sigma_2\in \Delta(S_2)} \max_{\sigma_1\in \Delta(S_1)} u(\sigma_1,\sigma_2).
+                \]</p>
+
+                <p>The common value is called the <strong>value of the game</strong>. The theorem means that the order of pessimistic optimization does not matter once mixed strategies are allowed: the best guaranteed payoff for the maximizer equals the smallest loss the minimizer can force. A pair of strategies achieving this value forms an equilibrium for the zero-sum game. Mathematically, the result is closely related to convexity, duality, and linear programming; in modern form it can also be viewed as a special case of saddle-point theorems.</p>
+                <h2>6. Further Mathematical Developments</h2>
+
+                <p>The strategic-form model is only the beginning. Many mathematical developments arise by changing what players know, how they move, or what the model is trying to explain.</p>
+
+                <p><strong>Extensive-form games and game trees.</strong> When decisions occur sequentially, a game is represented by a tree. Nodes represent decision points, edges represent actions, and terminal nodes assign payoffs. Information sets encode what a player knows when moving. This framework makes timing and information explicit and leads to refinement concepts such as subgame-perfect equilibrium.</p>
+
+                <p><strong>Evolutionary game theory.</strong> Instead of assuming perfect rationality, evolutionary models study populations of strategies whose frequencies change according to payoff-dependent dynamics. Concepts such as evolutionarily stable strategies connect game theory to dynamical systems, differential equations, and biology.</p>
+
+                <p><strong>Mechanism design.</strong> Mechanism design reverses the usual question. Rather than predicting behavior in a fixed game, one designs rules so that self-interested behavior leads to a desired outcome. This area uses incentive constraints, optimization, and probability, and it underlies auction theory and matching markets.</p>
+
+                <p><strong>Algorithmic game theory.</strong> Algorithmic game theory studies strategic environments through the lens of computation. Typical questions ask how hard equilibria are to compute, how much welfare is lost because of selfish behavior, and how to design algorithms that remain effective when inputs or participants are strategic. It sits at the interface of game theory, algorithms, and complexity theory.</p>
+
+                <h2>7. An Olympiad-Style Combinatorial Game</h2>
+
+                <p>The examples above are noncooperative games with payoffs. Combinatorial game theory studies a different class of games: usually two players, perfect information, alternating moves, and no chance. The following is an introductory Olympiad-style combinatorial game, not an actual IMO problem.</p>
+
+                <div class="blog-update">
+                    <h3>Problem</h3>
+                    <p>Two players, Alice and Bob, begin with a positive integer \(n\) written on a board. On each turn, a player must replace the current integer \(m\) with a proper positive divisor \(d\) of \(m\), where \(1 \le d &lt; m\). The player who cannot make a move loses. Determine which player has a winning strategy.</p>
+                </div>
+
+                <p><strong>Solution.</strong> We classify positions by whether the player whose turn it is can force a win with optimal play.</p>
+
+                <p>If \(n=1\), there is no proper positive divisor \(d\) with \(1\le d&lt;1\). Alice has no legal move, so Alice loses immediately.</p>
+
+                <p>Now suppose \(n&gt;1\). Then \(1\) is a proper positive divisor of \(n\), so Alice may move from \(n\) to \(1\). After this move, Bob faces the position \(1\) and has no legal move. Therefore Bob loses, and Alice wins.</p>
+
+                <p>Consequently, Alice has a winning strategy precisely when \(n&gt;1\); if \(n=1\), Bob wins because Alice cannot move.</p>
+
+                <p>This argument illustrates the basic language of impartial combinatorial games. A <strong>losing position</strong>, often called a \(P\)-position, is a position from which the player whose turn it is has no winning strategy against optimal play. A <strong>winning position</strong>, or \(N\)-position, is a position from which the current player can force a win. Here \(1\) is a losing position. Every \(n&gt;1\) is a winning position because it admits a move to \(1\), a losing position.</p>
+
+                <p>The strategy is simple, but the reasoning is the same one used in harder problems: identify terminal positions, determine which moves lead to them, and propagate that information backward. More advanced Olympiad-style combinatorial game problems often require invariants, parity arguments, induction on game states, or the Sprague-Grundy theory of impartial games. In Sprague-Grundy theory, each impartial game is assigned a nimber, and disjoint sums of games are analyzed through nimber addition.</p>
+
+                <h2>Conclusion</h2>
+
+                <p>Game theory turns strategic choice into a mathematical object. Payoff functions translate incentives into analysis, equilibrium concepts describe stability under unilateral deviation, and probability extends finite games enough to guarantee existence. Zero-sum games reveal a sharp connection with optimization and duality, while combinatorial games show how discrete structure can make winning strategies explicit.</p>
+
+                <p>These ideas reach far beyond the introductory examples. Combinatorics appears in game trees and impartial games, probability in mixed strategies and random mechanisms, optimization in best responses and minimax values, topology and fixed-point theory in existence proofs, and theoretical computer science in the algorithmic study of equilibria and strategic computation. The subject is therefore not only a theory of games but a mathematical framework for reasoning about interaction itself.</p>
+
+                <p><a href="blog.html">← Back to Blog</a></p>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p class="site-footer">© 2026 Kasieobi Udumaga <span class="site-version" data-site-version></span></p>
+    </footer>
+    <script src="content-loader.js"></script>
+    <script src="script.js"></script>
+    <script src="search-enhancer.js"></script>
+</body>
+</html>
