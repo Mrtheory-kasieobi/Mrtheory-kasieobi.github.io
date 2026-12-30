@@ -154,6 +154,15 @@
       "priority": 90
     },
     {
+      "title": "Mathematics in 2026: A Research-Level Year in Review",
+      "section": "Blog",
+      "url": "2026-12-29-mathematics-in-2026-research-level-year-in-review.html",
+      "description": "A month-by-month retrospective of mathematics in 2026: human discoveries, AI-assisted proofs, Lean formalization, prizes, and the status of major claims.",
+      "content": "mathematics in 2026 year in review research retrospective artificial intelligence AI assisted proofs Lean Mathlib formal verification Erdős problem 728 unit distance conjecture KLS conjecture Jacobian conjecture complex structure S6 invariant subspace problem Riemann Hypothesis Birch Swinnerton-Dyer BSD abc conjecture resolution of singularities Exponential Time Hypothesis ETH Fields Medal Abel Prize Breakthrough Prize Ramanujan Prize Leiden Declaration First Proof AlphaProof Nexus Aletheia Gemini Claude OpenAI Anthropic Andrew Sutherland Philip Engel Gerd Faltings Frank Merle Mahesh Kakde Will Sawin Emily Riehl",
+      "keywords": ["mathematics in 2026", "year in review", "AI mathematics", "formal verification", "Lean", "Riemann Hypothesis", "BSD", "Erdős problems"],
+      "priority": 95
+    },
+    {
       "title": "An Introduction to Game Theory",
       "section": "Blog",
       "url": "2027-02-04-introduction-to-game-theory.html",
@@ -490,6 +499,18 @@
           "url": "2026-11-22-monster-group-monstrous-moonshine.html",
           "section": "Blog",
           "excerpt": "An introduction to the Monster group, the Griess algebra, representation theory, and the modular connections behind Monstrous Moonshine."
+        }
+      ]
+    },
+    {
+      "name": "mathematics-in-2026",
+      "displayName": "Mathematics in 2026",
+      "pages": [
+        {
+          "title": "Mathematics in 2026: A Research-Level Year in Review",
+          "url": "2026-12-29-mathematics-in-2026-research-level-year-in-review.html",
+          "section": "Blog",
+          "excerpt": "A month-by-month retrospective of human discoveries, AI-assisted proofs, formal verification, prizes, and the changing standards of mathematical acceptance in 2026."
         }
       ]
     },
